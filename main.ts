@@ -29,17 +29,17 @@ if (typeof manifest !== "object" || manifest === null || Array.isArray(manifest)
 }
 
 const record = manifest as Record<string, unknown>;
-const unexpected = Object.keys(record).filter((key) => key !== "post");
+const unexpected = Object.keys(record).filter((key) => key !== "url");
 if (unexpected.length > 0) {
-  fail(`POST.json may only contain "post"; found: ${unexpected.join(", ")}`);
+  fail(`POST.json may only contain "url"; found: ${unexpected.join(", ")}`);
 }
 
-const post = record.post;
+const post = record.url;
 if (typeof post === "string" && post !== post.trim()) {
   fail("Post URL must not have surrounding whitespace");
 }
 if (typeof post !== "string") {
-  fail('POST.json must contain a "post" string');
+  fail('POST.json must contain a "url" string');
 }
 
 const pattern = /^https:\/\/x\.com\/([A-Za-z0-9_]{1,15})\/status\/([0-9]+)$/;
@@ -54,5 +54,5 @@ if (canonical !== post) {
 }
 
 mkdirSync(outputDirectory, { recursive: true });
-writeFileSync(join(outputDirectory, "POST.json"), JSON.stringify({ post: canonical }) + "\n", "utf8");
+writeFileSync(join(outputDirectory, "POST.json"), JSON.stringify({ url: canonical }) + "\n", "utf8");
 console.log(`Validated 1 post: ${canonical}`);
